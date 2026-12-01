@@ -151,7 +151,9 @@ pub use run_override::{
     RunOverride, RunOverrideOperation, emit_ocsf_event, parse_run_overrides, run_overrides,
 };
 pub use tcp::{TcpConnection, tcp_dial};
-pub use telemetry::{TelemetryBatch, TelemetryRecord, TelemetrySource, emit_telemetry};
+pub use telemetry::{
+    TelemetryBatch, TelemetryRecord, TelemetrySource, emit_telemetry, emit_telemetry_payload,
+};
 pub use udp::udp_send_to;
 pub use websocket::{
     WebSocketConnection, WebSocketDialRequest, encode_websocket_connect_payload,

@@ -199,6 +199,17 @@ impl TestHostBackend for RecordingTelemetryHost {
 }
 
 #[test]
+fn preencoded_batch_preserves_exact_bytes_at_the_host_boundary() {
+    let host = RecordingTelemetryHost::default();
+    let received = Arc::clone(&host.payloads);
+    let _guard = install_test_backend(Box::new(host));
+    let bytes = br#"{ "records": [] }"#;
+    super::emit_telemetry_payload(bytes).unwrap();
+    assert!(super::emit_telemetry_payload(&[]).is_err());
+    assert_eq!(received.lock().unwrap().as_slice(), &[bytes.as_slice()]);
+}
+
+#[test]
 fn crate_root_reexports_telemetry_payload_kind_constants() {
     assert_eq!(
         SIGNAL_SCHEMA_PAYLOAD_KIND_EXTERNAL_TOPOLOGY_V1,
