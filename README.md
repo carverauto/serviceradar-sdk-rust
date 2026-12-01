@@ -123,7 +123,9 @@ sdk::emit_telemetry(
 )?;
 ```
 
-`emit_telemetry` serializes the same JSON host ABI payload as the Go SDK and requires the plugin manifest capability `emit_telemetry`.
+Use `emit_telemetry` to serialize a typed batch, or pass an already serialized
+batch to [`emit_telemetry_payload`](src/telemetry.rs). Both use the same JSON host
+ABI as the Go SDK and require the plugin manifest capability `emit_telemetry`.
 
 Do not put time-series metrics in `serviceradar.plugin_result.v1`. Result
 metrics are no longer serialized by the SDK and are rejected by current
