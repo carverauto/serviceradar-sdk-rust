@@ -206,7 +206,14 @@ impl TelemetryBatch {
 
 pub fn emit_telemetry(batch: TelemetryBatch) -> SdkResult<()> {
     let payload = batch.serialize()?;
-    host::emit_non_empty_telemetry(&payload)?;
+    emit_telemetry_payload(&payload)
+}
+
+/// Submits an already serialized telemetry batch to the same host call as
+/// [`emit_telemetry`]. The caller supplies the JSON representation of a
+/// [`TelemetryBatch`].
+pub fn emit_telemetry_payload(payload: &[u8]) -> SdkResult<()> {
+    host::emit_non_empty_telemetry(payload)?;
     Ok(())
 }
 
